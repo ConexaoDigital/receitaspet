@@ -1,0 +1,696 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receitas Saudáveis para Seu Pet - Oferta Exclusiva</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- RESET E GERAL --- */
+        * { box-sizing: border-box; }
+        
+        :root {
+            --verde-venda: #00d640;
+            --verde-escuro: #009e24;
+            --vermelho-alerta: #ff3b3b;
+            --fundo: #fffdf5;
+            --texto: #333;
+        }
+
+        body {
+            /* AQUI APLICAMOS A NOVA FONTE PREMIUM */
+            font-family: 'Montserrat', sans-serif; 
+            background-color: var(--fundo);
+            color: var(--texto);
+            margin: 0;
+            padding: 0;
+            line-height: 1.5; /* Ajuste leve para a nova fonte respirar */
+            background-image: radial-gradient(#e8e8e8 1px, transparent 1px);
+            background-size: 20px 20px;
+            padding-top: 50px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 15px;
+            background: white;
+            box-shadow: 0 0 30px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        /* --- ANIMAÇÕES --- */
+        .fade-in-up {
+            animation: fadeInUp 1s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+
+        /* Wiggle (Balanço) da Oferta */
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+        .tag-oferta {
+            background: var(--vermelho-alerta);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 800; /* Mais peso na fonte premium */
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 10px;
+            animation: wiggle 1s ease-in-out infinite;
+            box-shadow: 0 5px 15px rgba(255, 59, 59, 0.4);
+            letter-spacing: 1px; /* Espaçamento chique */
+        }
+
+        /* --- BARRA DE URGÊNCIA --- */
+        .barra-urgencia {
+            background: linear-gradient(90deg, #d60000, #ff4d4d);
+            color: white;
+            text-align: center;
+            padding: 8px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 2000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            font-weight: 700;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .timer-box {
+            background: rgba(0,0,0,0.2);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace; /* Mantive monospace pro relógio ficar alinhado */
+            font-size: 1rem;
+        }
+
+        /* --- CABEÇALHO --- */
+        header {
+            text-align: center;
+            padding: 30px 15px 5px 15px;
+            background: linear-gradient(180deg, #fff 0%, #f7f7f7 100%);
+            border-bottom: 5px solid var(--verde-venda);
+        }
+
+        h1 {
+            color: #222;
+            font-size: 1.8rem; /* Ajustado para Montserrat */
+            line-height: 1.3;
+            text-transform: uppercase;
+            font-weight: 800; /* Extra bold fica lindo nessa fonte */
+            margin-bottom: 10px;
+            letter-spacing: -0.5px; /* Deixa o título mais compacto e moderno */
+        }
+
+        .destaque-amarelo {
+            background: linear-gradient(120deg, #fff200 0%, #ffea00 100%);
+            padding: 0 5px;
+            color: black;
+            display: inline-block;
+        }
+
+        /* --- GALERIA DOS BÔNUS (EFEITO CARTAS) --- */
+        .bonus-section-top {
+            margin: 10px 0 10px 0;
+            background: #f9f9f9;
+            padding: 20px 15px 30px 15px; /* Padding extra para as cartas não cortarem ao flutuar */
+            border-radius: 15px;
+            border: 1px dashed #ddd;
+        }
+
+        .bonus-gallery {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .bonus-card { 
+            text-align: center; 
+            width: 33%; /* Ocupa um terço do espaço base */
+            max-width: 220px;
+            position: relative;
+            cursor: pointer;
+            /* Transição suave para o efeito de flutuar e z-index */
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), z-index 0s;
+        }
+
+        .bonus-card img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+            border: 3px solid white;
+        }
+
+        /* POSIÇÃO INICIAL DAS CARTAS (O LEQUE) */
+        .bonus-card:nth-child(1) {
+            z-index: 1;
+            transform: translateX(35%) rotate(-10deg) scale(0.9);
+        }
+        .bonus-card:nth-child(2) {
+            z-index: 3; /* Fica na frente */
+            transform: translateY(-5px) scale(1.05);
+        }
+        .bonus-card:nth-child(3) {
+            z-index: 2;
+            transform: translateX(-35%) rotate(10deg) scale(0.9);
+        }
+
+        /* INTERAÇÃO: QUANDO PASSA O MOUSE OU TOCA */
+        .bonus-card:hover, .bonus-card:active {
+            z-index: 10 !important; /* Salta para a frente de todas */
+            transform: scale(1.2) translateY(-15px) rotate(0deg) !important;
+        }
+
+        .bonus-price {
+            font-size: 0.75rem;
+            margin-top: 5px;
+            line-height: 1.2;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.95); /* Fundo branco para garantir leitura na sobreposição */
+            padding: 4px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .price-old { text-decoration: line-through; color: #999; display: block; font-size: 0.7rem; font-weight: 400; }
+        .price-free { color: #009e24; font-weight: 800; background: #e8f5e9; padding: 2px 5px; border-radius: 4px; letter-spacing: 0.5px; display: inline-block; margin-top: 2px; }
+
+        .bonus-headline {
+            font-size: 0.9rem;
+            color: #d60000;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            animation: blinkSoft 1.5s infinite ease-in-out;
+            letter-spacing: 1px;
+        }
+
+        @keyframes blinkSoft {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(0.98); }
+        }
+
+        /* --- BOTÃO PISCANTE --- */
+        .btn-pulsante {
+            display: block;
+            width: 100%;
+            max-width: 450px;
+            margin: 5px auto 10px auto;
+            background: linear-gradient(to bottom, #00ff4c, #00c227);
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+            font-size: 1.3rem;
+            font-weight: 800;
+            text-align: center;
+            text-decoration: none;
+            padding: 15px 10px;
+            border-radius: 50px;
+            border-bottom: 5px solid #007a18;
+            box-shadow: 0 10px 20px rgba(0, 214, 64, 0.4);
+            text-transform: uppercase;
+            animation: pulsar 2s infinite;
+            line-height: 1.1;
+            letter-spacing: 1px;
+        }
+
+        .btn-pulsante:hover {
+            transform: translateY(3px);
+            border-bottom: 2px solid #007a18;
+            background: #00db2c;
+        }
+
+        .btn-pulsante small {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-top: 3px;
+            opacity: 0.95;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        @keyframes pulsar {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 214, 64, 0.7); }
+            50% { transform: scale(1.02); box-shadow: 0 0 0 10px rgba(0, 214, 64, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 214, 64, 0); }
+        }
+
+        /* --- BENEFÍCIOS --- */
+        .box-beneficios {
+            background-color: #f0fff4;
+            border: 2px dashed var(--verde-venda);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        ul.lista-check { list-style: none; padding: 0; }
+        ul.lista-check li {
+            padding: 10px 0;
+            border-bottom: 1px solid #dcefe0;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+        }
+        ul.lista-check li:before { content: '✅'; margin-right: 10px; }
+
+        /* --- CARROSSEL DEPOIMENTOS --- */
+        .slider-area {
+            position: relative;
+            margin: 30px -15px;
+            overflow: hidden;
+            background: #fff;
+            padding: 15px 0;
+        }
+        .slider-area::before, .slider-area::after {
+            content: "";
+            position: absolute;
+            top: 0; width: 40px; height: 100%;
+            z-index: 2; pointer-events: none;
+        }
+        .slider-area::before { left: 0; background: linear-gradient(to right, white, transparent); }
+        .slider-area::after { right: 0; background: linear-gradient(to left, white, transparent); }
+
+        .slider-track {
+            display: flex;
+            width: calc(250px * 8);
+            animation: scroll 20s linear infinite;
+        }
+        .slide-card-depo { width: 250px; padding: 10px; }
+        .slide-card-depo img {
+            width: 100%; border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1); border: 1px solid #eee;
+        }
+        .slider-track:hover { animation-play-state: paused; }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-250px * 4)); }
+        }
+
+        /* --- PASSO A PASSO --- */
+        .passo-a-passo {
+            background: white; padding: 30px 15px; text-align: center;
+            margin-top: 30px; border-radius: 15px; box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+        }
+        .steps-grid {
+            display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-top: 15px;
+        }
+        .step-item {
+            flex: 1; min-width: 200px; background: #f9f9f9; padding: 15px;
+            border-radius: 10px; border: 1px solid #eee;
+        }
+        .step-icon { font-size: 2rem; margin-bottom: 5px; display: block; }
+        .step-title { font-weight: 800; color: var(--verde-escuro); margin-bottom: 5px; display: block; letter-spacing: -0.5px; }
+        .step-desc { font-size: 0.85rem; color: #666; font-weight: 500; }
+
+        /* --- OFERTA --- */
+        .oferta-box {
+            background: linear-gradient(135deg, #222 0%, #444 100%);
+            color: white; text-align: center; padding: 40px 15px;
+            border-radius: 20px; margin-top: 30px; position: relative; overflow: hidden;
+        }
+        .preco-novo {
+            font-size: 3.5rem; font-weight: 800; color: #00ff4c;
+            margin: 0; line-height: 1; text-shadow: 0 0 25px rgba(0,255,76,0.4);
+            letter-spacing: -2px;
+        }
+
+        /* --- POP-UP DE VENDAS --- */
+        #sales-popup {
+            position: fixed; bottom: 20px; left: 20px; background: white;
+            padding: 10px 15px; border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            display: flex; align-items: center; gap: 10px; z-index: 3000;
+            transform: translateY(150%); transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-width: 90%; border-left: 4px solid var(--verde-venda);
+        }
+        #sales-popup.active { transform: translateY(0); }
+        .popup-img {
+            width: 35px; height: 35px; background: #eee; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 18px;
+        }
+        .popup-text strong { display: block; color: #333; font-size: 0.85rem; font-weight: 700; }
+        .popup-text span { font-size: 0.75rem; color: #666; }
+        .popup-time { font-size: 0.65rem; color: #999; margin-top: 1px; display: block; }
+
+        /* --- EXIT INTENT POPUP --- */
+        .exit-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); z-index: 5000;
+            display: none; justify-content: center; align-items: center; padding: 20px;
+        }
+        .exit-modal {
+            background: #fff; padding: 30px; border-radius: 15px; text-align: center;
+            max-width: 500px; width: 100%; border: 4px solid #ff0000; animation: bounceIn 0.5s;
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); opacity: 1; }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+        .exit-title { color: #d60000; font-size: 1.5rem; font-weight: 900; text-transform: uppercase; line-height: 1.1; margin-bottom: 10px; letter-spacing: -0.5px; }
+        .exit-text { font-size: 1rem; margin-bottom: 20px; font-weight: 500; }
+        .exit-price-box {
+            background: #fcf8e3; border: 2px dashed #f0ad4e; padding: 10px; border-radius: 10px; margin-bottom: 20px;
+        }
+        .exit-old-price { text-decoration: line-through; color: #777; }
+        .exit-new-price { font-size: 2rem; color: #009e24; font-weight: 800; letter-spacing: -1px; }
+        .btn-yes {
+            background: #00d640; color: white; font-weight: 800; padding: 12px 20px;
+            border-radius: 50px; text-decoration: none; display: block;
+            font-size: 1.1rem; margin-bottom: 10px; border-bottom: 4px solid #007a18; letter-spacing: 0.5px;
+        }
+        .btn-no { color: #999; text-decoration: underline; font-size: 0.85rem; cursor: pointer; }
+
+        /* --- FAQ --- */
+        details { background-color: #f8f8f8; margin-bottom: 10px; border-radius: 8px; overflow: hidden; border: 1px solid #eee; transition: all 0.3s ease; }
+        summary { padding: 15px; cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; font-size: 0.95rem; background: #fff; }
+        summary:after { content: '+'; font-size: 1.2rem; color: var(--verde-venda); transition: transform 0.3s; }
+        details[open] summary:after { content: '-'; transform: rotate(180deg); }
+        details p { padding: 15px; border-top: 1px solid #eee; margin: 0; color: #555; font-size: 0.9rem; animation: slideDown 0.4s ease-out; font-weight: 400; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- MOBILE ADJUSTMENTS --- */
+        @media(max-width: 600px) {
+            h1 { font-size: 1.5rem; }
+            .preco-novo { font-size: 2.8rem; }
+            .barra-urgencia { font-size: 0.7rem; }
+            .container { padding: 15px; width: 95%; }
+            #sales-popup { left: 5%; bottom: 10px; width: 90%; }
+            
+            /* Ajuste preciso para as cartas no celular (aumenta o overlap) */
+            .bonus-card { width: 45%; }
+            .bonus-card:nth-child(1) { transform: translateX(50%) rotate(-12deg) scale(0.9); }
+            .bonus-card:nth-child(2) { transform: translateY(0) scale(1.05); }
+            .bonus-card:nth-child(3) { transform: translateX(-50%) rotate(12deg) scale(0.9); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="notificacao-som" src="https://assets.mixkit.co/active_storage/sfx/2354/2354-preview.mp3"></audio>
+
+    <div class="exit-overlay" id="exit-popup">
+        <div class="exit-modal">
+            <div class="exit-title">✋ ESPERE! NÃO VÁ AINDA!</div>
+            <p class="exit-text">Temos uma oportunidade única antes de você ir.</p>
+            <div class="exit-price-box">
+                <p>Leve tudo agora com um super desconto:</p>
+                <div class="exit-old-price">De R$ 19,90</div>
+                <div class="exit-new-price">Por R$ 14,99</div>
+            </div>
+            <a href="SEU_LINK_DE_10_99_AQUI" class="btn-yes">
+                SIM! QUERO PAGAR R$ 14,99
+            </a>
+            <div class="btn-no" onclick="document.getElementById('exit-popup').style.display='none'">Não, obrigado. Prefiro pagar mais caro depois.</div>
+        </div>
+    </div>
+
+    <div class="barra-urgencia">
+        ⚠️ ÚLTIMAS UNIDADES COM DESCONTO: <div class="timer-box" id="timer-top">15:00</div>
+    </div>
+
+    <div id="sales-popup">
+        <div class="popup-img">🛒</div>
+        <div class="popup-text">
+            <strong id="popup-name">Patrícia</strong>
+            <span id="popup-action">comprou agora</span>
+            <small class="popup-time">há 2 minutos</small>
+        </div>
+    </div>
+
+    <header>
+        <div class="container fade-in-up">
+            <span class="tag-oferta">🔥 Oferta por tempo limitado</span>
+            
+            <h1>
+                Descubra as Receitas que <span class="destaque-amarelo">Milhares de Donos</span> Estão Usando!
+            </h1>
+            
+            <p style="font-size: 1.1rem; color: #555; font-weight: 500;">Saúde real sendo reconstruída dia após dia.</p>
+            
+            <div class="bonus-section-top fade-in-up delay-1">
+                <div class="bonus-headline">🎁 Comprando HOJE você ganha:</div>
+                <div class="bonus-gallery">
+                    <div class="bonus-card">
+                        <img src="https://i.imgur.com/OZfCoL1.jpeg" alt="15 Receitas Caseiras">
+                        <div class="bonus-price">
+                            <span class="price-old">De R$ 47,90</span>
+                            <span class="price-free">GRÁTIS</span>
+                        </div>
+                    </div>
+                    <div class="bonus-card">
+                        <img src="https://i.imgur.com/D2flMhn.jpeg" alt="Diário do Cão">
+                        <div class="bonus-price">
+                            <span class="price-old">De R$ 29,90</span>
+                            <span class="price-free">GRÁTIS</span>
+                        </div>
+                    </div>
+                    <div class="bonus-card">
+                        <img src="https://i.imgur.com/Yng4ch3.jpeg" alt="Petiscos Inteligentes">
+                        <div class="bonus-price">
+                            <span class="price-old">De R$ 37,90</span>
+                            <span class="price-free">GRÁTIS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="SEU_LINK_PRINCIPAL_AQUI" class="btn-pulsante" style="margin-top: 20px; background: linear-gradient(to bottom, #00d640, #00c227); box-shadow: 0 10px 20px rgba(0, 214, 64, 0.3);">
+                SIM! QUERO BAIXAR AGORA
+                <small>⚡ Acesso Imediato + Bônus Grátis</small>
+            </a>
+            <p style="font-size: 0.8rem; opacity: 0.8; margin-top: 0; font-weight: 500;">🔒 Compra 100% Segura | Satisfação Garantida</p>
+        </div>
+    </header>
+
+    <div class="container fade-in-up delay-3">
+        
+        <div class="box-beneficios">
+            <h2 style="text-align: center; color: var(--verde-escuro); margin-top: 0; letter-spacing: -0.5px;">🐶 O Que Você Vai Receber:</h2>
+            <ul class="lista-check">
+                <li>Acesso completo ao Aplicativo com 90 Receitas Caseiras e Nutritivas</li>
+                <li>Receitas exclusivas de Bolos e Petiscos Saudáveis para mimar seu pet</li>
+                <li>Material Complementar (PDF): O Guia Definitivo de Alimentos Proibidos</li>
+                <li>3 Bônus Especiais e Exclusivos (Liberados imediatamente)</li>
+                <li>Passo a passo detalhado e fácil de acompanhar direto na tela do seu celular</li>
+            </ul>
+        </div>
+
+        <h2 style="text-align: center; letter-spacing: -0.5px;">Quem faz, recomenda! ❤️</h2>
+        <p style="text-align: center; font-size: 0.9rem; color: #666; margin-bottom: 10px;">(Clique na imagem para pausar)</p>
+        
+        <a href="SEU_LINK_PRINCIPAL_AQUI" class="btn-pulsante" style="margin-top: 20px; background: linear-gradient(to bottom, #00d640, #00c227); box-shadow: 0 10px 20px rgba(0, 214, 64, 0.3);">
+            QUERO APROVEITAR A PROMOÇÃO
+        </a>
+
+        <div class="slider-area">
+            <div class="slider-track">
+                <div class="slide-card-depo"><img src="https://i.imgur.com/D2ytQHL.png" alt="Depoimento 1"></div>
+                <div class="slide-card-depo"><img src="https://i.imgur.com/Nx7Q24d.png" alt="Depoimento 2"></div>
+                <div class="slide-card-depo"><img src="https://i.imgur.com/I6AVDgn.png" alt="Depoimento 3"></div>
+                <div class="slide-card-depo"><img src="https://i.imgur.com/usYXLZy.png" alt="Depoimento 4"></div>
+                <div class="slide-card-depo"><img src="https://i.imgur.com/D2ytQHL.png" alt="Depoimento 1"></div>
+                <div class="slide-card-depo"><img src="https://i.imgur.com/Nx7Q24d.png" alt="Depoimento 2"></div>
+                <div class="slide-card-depo"><img src="https://i.imgur.com/I6AVDgn.png" alt="Depoimento 3"></div>
+                <div class="slide-card-depo"><img src="https://i.imgur.com/usYXLZy.png" alt="Depoimento 4"></div>
+            </div>
+        </div>
+
+        <div class="passo-a-passo">
+            <h2 style="color: #222; margin-bottom: 10px; letter-spacing: -0.5px;">VOCÊ VAI RECEBER AS 90 receitas AGORA NO SEU E-MAIL</h2>
+            <p>O processo é simples, rápido e 100% automático.</p>
+            
+            <div class="steps-grid">
+                <div class="step-item">
+                    <span class="step-icon">📩</span>
+                    <span class="step-title">ACESSE SEU E-MAIL</span>
+                    <span class="step-desc">Você receberá um e-mail com o acesso ao aplicativo. Basta clicar e acessar na hora.</span>
+                </div>
+                <div class="step-item">
+                    <span class="step-icon">🔓</span>
+                    <span class="step-title">ACESSO AO PRODUTO</span>
+                    <span class="step-desc">Você vai receber todo passo a passo das receitas dentro do aplicativo.</span>
+                </div>
+                <div class="step-item">
+                    <span class="step-icon">🚀</span>
+                    <span class="step-title">TUDO PRONTO!</span>
+                    <span class="step-desc">O material é fácil de seguir, compatível com Android e IOS, basta instalar e começar a fazer as receitas.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="oferta-box">
+            <span class="tag-oferta" style="box-shadow: none;">⚡ Oferta Relâmpago</span>
+            <h3 style="margin: 20px 0 10px 0; letter-spacing: -0.5px;">Guia Completo + Bônus</h3>
+            <p style="text-decoration: line-through; color: #999; margin: 0; font-weight: 500;">De R$ 59,90</p>
+            <div class="preco-novo">R$ 19,90</div>
+            <p style="margin-bottom: 30px; font-weight: 600;">Acesso Vitalício</p>
+            <div style="margin-bottom: 15px; color: #ffd700; font-weight: bold;">
+                ⏳ Expira em: <span id="timer-bottom">15:00</span>
+            </div>
+            <a href="SEU_LINK_PRINCIPAL_AQUI" class="btn-pulsante" style="margin-bottom: 10px; background: linear-gradient(to bottom, #ff3b3b, #c40000); border-bottom: 6px solid #8a0000; box-shadow: 0 10px 20px rgba(255, 59, 59, 0.4);">
+                QUERO APROVEITAR AGORA
+            </a>
+            <img src="https://apaixonadosporshihtzu.com/wp-content/uploads/2023/04/7dias-1.png.webp" width="100" style="margin-top: 20px;" alt="Garantia">
+        </div>
+
+        <div class="faq-section" style="margin-top: 50px;">
+            <h2 style="text-align: center; letter-spacing: -0.5px;">Dúvidas Frequentes</h2>
+            
+            <details> 
+                <summary>Funciona em qualquer celular?</summary> 
+                <p>Sim! O acesso é enviado por e-mail e você pode acessar o aplicativo em qualquer celular (Android ou iPhone), tablet ou computador.</p> 
+            </details>
+            
+            <details> 
+                <summary>Os ingredientes são caros?</summary> 
+                <p>Não! Todas as receitas foram pensadas para serem econômicas, usando ingredientes simples que você já tem em casa ou encontra facilmente.</p> 
+            </details>
+            
+            <details> 
+                <summary>Não sei cozinhar, vou conseguir?</summary> 
+                <p>Com certeza. O passo a passo é extremamente detalhado e simples. É só seguir as instruções que não tem erro.</p> 
+            </details>
+            
+            <details> 
+                <summary>As receitas são seguras e aprovadas?</summary> 
+                <p>Sim! A alimentação natural é altamente recomendada para a saúde dos cães, evitando conservantes e corantes que causam alergias.</p> 
+            </details>
+
+            <details> 
+                <summary>Serve para todas as raças?</summary> 
+                <p>Sim! O guia serve para qualquer raça. O que muda é apenas a quantidade da porção que você deve servir.</p> 
+            </details>
+            
+            <details> 
+                <summary>Como recebo o acesso?</summary> 
+                <p>O acesso é imediato e automático. Assim que o pagamento for confirmado, você recebe um e-mail com o link para acessar.</p> 
+            </details>
+            
+            <details> 
+                <summary>Tem garantia?</summary> 
+                <p>Sim, você tem 7 dias de garantia incondicional. Se não gostar, devolvemos 100% do seu dinheiro.</p> 
+            </details>
+        </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px; color: #888; font-size: 0.8rem; padding-bottom: 20px;">
+            <p>Copyright © 2026 - Todos os direitos reservados</p>
+        </div>
+    </div>
+
+    <script>
+        // 1. CRONÔMETROS
+        function startTimer(duration, display1, display2) {
+            var timer = duration, minutes, seconds;
+            setInterval(function () {
+                minutes = parseInt(timer / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+                if(display1) display1.textContent = minutes + ":" + seconds;
+                if(display2) display2.textContent = minutes + ":" + seconds;
+                if (--timer < 0) timer = duration;
+            }, 1000);
+        }
+
+        // 2. POP-UPS + SOM
+        const audioNotificacao = document.getElementById("notificacao-som");
+        document.body.addEventListener('click', function() {
+            audioNotificacao.play().then(() => {
+                audioNotificacao.pause();
+                audioNotificacao.currentTime = 0;
+            }).catch(e => {});
+        }, {once:true});
+
+        const salesData = [
+            { name: "Fernanda", action: "comprou agora" }, { name: "Patrícia", action: "comprou agora" },
+            { name: "Marcos", action: "comprou agora" }, { name: "5 pessoas", action: "estão finalizando a compra" },
+            { name: "Júlia", action: "comprou agora" }, { name: "3 pessoas", action: "estão vendo essa oferta" },
+            { name: "Ana Clara", action: "comprou agora" }
+        ];
+
+        function showSalesPopup() {
+            const popup = document.getElementById('sales-popup');
+            const nameEl = document.getElementById('popup-name');
+            const actionEl = document.getElementById('popup-action');
+            const randomData = salesData[Math.floor(Math.random() * salesData.length)];
+            nameEl.textContent = randomData.name;
+            actionEl.textContent = randomData.action;
+            audioNotificacao.play().catch(e => {}); 
+            popup.classList.add('active');
+            setTimeout(() => { popup.classList.remove('active'); }, 4000);
+        }
+
+        // 3. EXIT INTENT (INTELIGÊNCIA DE SAÍDA CELULAR)
+        let exitShown = false;
+
+        function showExitPopup() {
+            if (!exitShown) {
+                document.getElementById('exit-popup').style.display = 'flex';
+                exitShown = true;
+            }
+        }
+
+        // A. COMPUTADOR: Quando o mouse sai da tela (cima)
+        document.addEventListener('mouseleave', (e) => {
+            if (e.clientY < 0) { showExitPopup(); }
+        });
+
+        // B. CELULAR: Botão Voltar (Back Redirect)
+        function ativarBackRedirect() {
+            window.history.pushState({page: 1}, "", window.location.href);
+        }
+
+        // Tenta ativar ao carregar
+        ativarBackRedirect();
+
+        // Reforça ao tocar na tela
+        document.body.addEventListener('click', function() {
+            ativarBackRedirect();
+        }, {once: true});
+
+        document.body.addEventListener('touchstart', function() {
+            ativarBackRedirect();
+        }, {once: true});
+
+        // Quando o usuário apertar voltar
+        window.onpopstate = function(event) {
+            showExitPopup();
+            // Empurra de novo para segurar
+            window.history.pushState({page: 1}, "", window.location.href);
+        }
+
+        window.onload = function () {
+            var time = 60 * 15;
+            startTimer(time, document.querySelector('#timer-top'), document.querySelector('#timer-bottom'));
+            setInterval(() => { showSalesPopup(); }, Math.random() * (15000 - 7000) + 7000); 
+            setTimeout(showSalesPopup, 3000);
+        };
+    </script>
+
+</body>
+</html>
